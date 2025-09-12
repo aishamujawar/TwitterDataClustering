@@ -417,8 +417,71 @@ def show_topic_clustering():
         })
 
     st.table(pd.DataFrame(comparison_data))
+
+    # Section 5: Cluster Evaluation Metrics (for KMeans only)
+    st.markdown('<h2 class="section-header">6. Cluster Evaluation Metrics</h2>', unsafe_allow_html=True)
+
+    # Display metrics
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.metric("Silhouette Score", "0.006")
+    with col2:
+        st.metric("Davies-Bouldin Index", "11.153")
+    with col3:
+        st.metric("Calinski-Harabasz Index", "51.402")
+
+    # Detailed explanation
+    st.write("""
+    To objectively assess the quality of clusters formed by *K-Means, we used three well-known **cluster validation metrics*.  
+    These do *not apply to LDA, because LDA is a probabilistic (soft) clustering model, while these metrics assume **hard partitioning* of data.
+
+    ---
+
+    ### 🔹 1. Silhouette Score (0.006)
+    - *What it measures:*  
+      How well each data point fits into its assigned cluster compared to other clusters.  
+      - Ranges from *-1 to +1*.  
+      - +1 → points are very well matched to their cluster and far from others.  
+      - 0 → overlapping clusters.  
+      - -1 → points may be misclassified.
+
+    - *Our score (0.006):*  
+      Almost zero → indicates *significant overlap between clusters*.  
+      This is expected because tweets are short, noisy, and often contain mixed themes.
+
+    ---
+
+    ### 🔹 2. Davies–Bouldin Index (11.153)
+    - *What it measures:*  
+      Ratio of *intra-cluster similarity* (compactness) to *inter-cluster difference* (separation).  
+      - Lower is better.  
+      - 0 → perfect clustering.  
+      - Higher values → clusters are not well separated.
+
+    - *Our score (11.153):*  
+      A *high value* → shows that the clusters are *not compact and overlap strongly*.  
+      In text data, this usually happens when topics share common vocabulary.
+
+    ---
+
+    ### 🔹 3. Calinski–Harabasz Index (51.402)
+    - *What it measures:*  
+      Ratio of *between-cluster dispersion* to *within-cluster dispersion*.  
+      - Higher values → better defined and more separated clusters.
+
+    - *Our score (51.402):*  
+      Relatively *low* for a dataset of this size → indicates *weak separation* between clusters.  
+      Still, it suggests that there is some structure, but not very strong.
+
+    ---
+
+    ### 🔹 Why this matters
+    - These scores provide *objective evidence* about how meaningful our clusters are.  
+    - They highlight the *challenge of clustering tweets*: short, ambiguous texts rarely form neat, separable groups.  
+    - Even with low scores, clustering is still *useful when combined with keywords and sentiment analysis* — helping us identify general themes and emotions in the data.
+    """)
     
-    # Section 5: Conclusion
+    # Section 6: Conclusion
     st.markdown('<h2 class="section-header">6. Conclusion and Insights</h2>', unsafe_allow_html=True)
     
     st.success("""
