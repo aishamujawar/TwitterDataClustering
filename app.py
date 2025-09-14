@@ -292,14 +292,14 @@ def show_topic_clustering():
     st.plotly_chart(fig, use_container_width=True)
 
     # Display cluster statistics
-    cols = st.columns(3)
-    for i, count in enumerate(cluster_counts):
-        with cols[i]:
-            st.metric(
-                label=cluster_names[i],
-                value=f"{count} tweets",
-                delta=f"{cluster_percentages[i]}% of total"
-            )
+    # cols = st.columns(3)
+    # for i, count in enumerate(cluster_counts):
+    #    with cols[i]:
+    #        st.metric(
+    #            label=cluster_names[i],
+    #            value=f"{count} tweets",
+    #            delta=f"{cluster_percentages[i]}% of total"
+    #        )
 
     # Cluster keywords and interpretation
     st.subheader("Cluster Analysis")
